@@ -1,0 +1,37 @@
+# Machine-local Android Studio / Gradle state
+.gradle/
+.kotlin/
+.idea/
+*.iml
+**/build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+.DS_Store
+
+# Generated Python files
+__pycache__/
+*.py[cod]
+
+# Local credentials and signing material
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+keystore.properties
+signing.properties
+
+# Generated Android packages / diagnostics
+*.apk
+*.aab
+*.apks
+*.hprof
+*.log
+
+# Raw device screenshots, test logs and other local verification artifacts
+/docs/verification/

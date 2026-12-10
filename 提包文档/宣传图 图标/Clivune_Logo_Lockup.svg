@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="190" viewBox="0 0 760 190">
+  <defs>
+    <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6BDcff"/><stop offset="0.52" stop-color="#6F7CFF"/><stop offset="1" stop-color="#AD5CFF"/>
+    </linearGradient>
+    <linearGradient id="cover" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#172642"/><stop offset="1" stop-color="#0B1424"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(18 13) scale(.32)">
+    <path d="M342 119 C397 158 421 224 403 286 C383 355 325 401 257 405 C180 410 118 365 103 297 C86 222 123 150 185 117" fill="none" stroke="url(#orbit)" stroke-width="18" stroke-linecap="round"/>
+    <circle cx="186" cy="116" r="9" fill="#7BDFFF"/><circle cx="342" cy="119" r="8" fill="#AD5CFF"/>
+    <rect x="165" y="112" width="182" height="288" rx="29" fill="url(#cover)" stroke="#B7DFFF" stroke-width="5"/>
+    <rect x="180" y="128" width="152" height="186" rx="18" fill="#203B68"/>
+    <circle cx="281" cy="174" r="18" fill="#FFC76D"/>
+    <path d="M180 265 L216 221 L239 246 L265 211 L294 246 L315 228 L332 249 L332 314 L180 314 Z" fill="#6F7CFF"/>
+    <path d="M180 285 C209 278 225 291 251 286 C276 281 297 289 332 279 L332 314 L180 314 Z" fill="#3569A0"/>
+    <rect x="188" y="337" width="78" height="7" rx="3.5" fill="#F4F7FF"/><rect x="188" y="353" width="50" height="5" rx="2.5" fill="#AEBBD2" opacity=".75"/>
+    <path d="M302 335 L306 345 L317 346 L309 353 L311 364 L302 358 L293 364 L295 353 L287 346 L298 345 Z" fill="#FFC76D"/>
+  </g>
+  <text x="184" y="112" fill="#F4F7FF" font-family="Avenir Next, Manrope, Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="-2">Clivune</text>
+  <path d="M187 137 H339" stroke="url(#orbit)" stroke-width="3" stroke-linecap="round"/>
+</svg>

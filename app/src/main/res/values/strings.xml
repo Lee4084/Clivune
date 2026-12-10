@@ -1,0 +1,281 @@
+<resources>
+    <string name="g01" formatted="false">Clivune</string>
+    <string name="g02" formatted="false">Film wall</string>
+    <string name="g03" formatted="false">Diary</string>
+    <string name="g04" formatted="false">Recap</string>
+    <string name="g05" formatted="false">Settings</string>
+    <string name="g06" formatted="false">Add film</string>
+    <string name="g07" formatted="false">Back</string>
+    <string name="g08" formatted="false">Cancel</string>
+    <string name="g09" formatted="false">Close</string>
+    <string name="g10" formatted="false">Retry</string>
+    <string name="g11" formatted="false">Loading…</string>
+    <string name="g12" formatted="false">Save</string>
+    <string name="g13" formatted="false">Saving…</string>
+    <string name="g14" formatted="false">Delete</string>
+    <string name="g15" formatted="false">Edit</string>
+    <string name="g16" formatted="false">Done</string>
+    <string name="g17" formatted="false">Optional</string>
+    <string name="g18" formatted="false">Something went wrong. Please try again.</string>
+    <string name="g19" formatted="false">Your changes couldn\'t be saved. Your draft is still here.</string>
+    <string name="g20" formatted="false">Date unknown</string>
+    <string name="g21" formatted="false">Not rated</string>
+    <string name="g22" formatted="false">Year unavailable</string>
+    <string name="g23" formatted="false">Poster unavailable</string>
+    <string name="g26" formatted="false">Your rating</string>
+    <string name="g27" formatted="false">Favorite</string>
+    <string name="g28" formatted="false">Remove from favorites</string>
+    <string name="g29" formatted="false">More options</string>
+    <string name="g30" formatted="false">Selected</string>
+    <string name="g31" formatted="false">{rating} out of 5 stars</string>
+    <string name="g32" formatted="false">Clear rating</string>
+    <string name="i01" formatted="false">Your life, remembered in films.</string>
+    <string name="i02" formatted="false">Find a film. Keep the memory.</string>
+    <string name="i03" formatted="false">Your viewing diary stays on this device. Film search needs an internet connection.</string>
+    <string name="i04" formatted="false">A film journal, not a streaming service.</string>
+    <string name="i05" formatted="false">Start my journal</string>
+    <string name="i06" formatted="false">Privacy</string>
+    <string name="w01" formatted="false">Search your films</string>
+    <string name="w02" formatted="false">All time</string>
+    <string name="w03" formatted="false">Filters</string>
+    <string name="w04" formatted="false">Grid view</string>
+    <string name="w05" formatted="false">List view</string>
+    <string name="w06" formatted="false">Log your first film</string>
+    <string name="w07" formatted="false">Your film memories will appear here.</string>
+    <string name="w08" formatted="false">No films match these filters.</string>
+    <string name="w09" formatted="false">Clear filters</string>
+    <string name="w10" formatted="false">Any rating</string>
+    <string name="w11" formatted="false">Favorites only</string>
+    <string name="w12" formatted="false">Apply</string>
+    <string name="w13" formatted="false">Reset</string>
+    <string name="w14" formatted="false">Last viewed {date}</string>
+    <string name="w15" formatted="false">Your journal couldn\'t be loaded.</string>
+    <string name="s01" formatted="false">Search films</string>
+    <string name="s02" formatted="false">Search by film title</string>
+    <string name="s03" formatted="false">Release year</string>
+    <string name="s04" formatted="false">Add manually</string>
+    <string name="s05" formatted="false">Start with a film you remember.</string>
+    <string name="s06" formatted="false">No films found.</string>
+    <string name="s07" formatted="false">Try another title or add the film manually.</string>
+    <string name="s08" formatted="false">You\'re offline. You can still add a film manually.</string>
+    <string name="s09" formatted="false">Film search is unavailable right now.</string>
+    <string name="s10" formatted="false">Too many requests. Please try again shortly.</string>
+    <string name="s11" formatted="false">Load more</string>
+    <string name="s12" formatted="false">Couldn\'t load more results.</string>
+    <string name="s13" formatted="false">Clear search</string>
+    <string name="s14" formatted="false">Choose the correct film</string>
+    <string name="s15" formatted="false">Check the title and year.</string>
+    <string name="s16" formatted="false">Log viewing</string>
+    <string name="s17" formatted="false">View your history</string>
+    <string name="s18" formatted="false">Continue with available details</string>
+    <string name="s19" formatted="false">More details couldn\'t be loaded.</string>
+    <string name="s20" formatted="false">No description available.</string>
+    <string name="e01" formatted="false">Log a viewing</string>
+    <string name="e02" formatted="false">Edit viewing</string>
+    <string name="e03" formatted="false">Watched on</string>
+    <string name="e04" formatted="false">I don\'t remember the date</string>
+    <string name="e05" formatted="false">One thought to keep</string>
+    <string name="e06" formatted="false">What stayed with you?</string>
+    <string name="e07" formatted="false">More details</string>
+    <string name="e08" formatted="false">Where did you watch it?</string>
+    <string name="e09" formatted="false">Home</string>
+    <string name="e10" formatted="false">Cinema</string>
+    <string name="e11" formatted="false">Other</string>
+    <string name="e12" formatted="false">How did it feel?</string>
+    <string name="e13" formatted="false">Relaxed</string>
+    <string name="e14" formatted="false">Moved</string>
+    <string name="e15" formatted="false">Excited</string>
+    <string name="e16" formatted="false">Thoughtful</string>
+    <string name="e17" formatted="false">Mixed</string>
+    <string name="e18" formatted="false">Who were you with?</string>
+    <string name="e19" formatted="false">A nickname is enough</string>
+    <string name="e20" formatted="false">Private note</string>
+    <string name="e21" formatted="false">Save viewing</string>
+    <string name="e22" formatted="false">Viewing saved</string>
+    <string name="e23" formatted="false">Choose today or an earlier date.</string>
+    <string name="e24" formatted="false">Use {max} characters or fewer.</string>
+    <string name="e25" formatted="false">Change film</string>
+    <string name="e26" formatted="false">Resume draft</string>
+    <string name="e27" formatted="false">Keep draft</string>
+    <string name="e28" formatted="false">Discard</string>
+    <string name="e29" formatted="false">Continue editing</string>
+    <string name="e30" formatted="false">You have an unfinished viewing.</string>
+    <string name="e31" formatted="false">Keep this draft for later?</string>
+    <string name="e32" formatted="false">Discard &amp; start new</string>
+    <string name="e33" formatted="false">You already logged this film on {date}.</string>
+    <string name="e34" formatted="false">View existing</string>
+    <string name="e35" formatted="false">Save another viewing</string>
+    <string name="e36" formatted="false">This draft\'s original entry no longer exists.</string>
+    <string name="e37" formatted="false">Save as new viewing</string>
+    <string name="e38" formatted="false">Clear selection</string>
+    <string name="e39" formatted="false">{used}/{max}</string>
+    <string name="m01" formatted="false">Add film manually</string>
+    <string name="m02" formatted="false">Can\'t find a film? Add the title yourself.</string>
+    <string name="m03" formatted="false">Film title</string>
+    <string name="m04" formatted="false">Continue</string>
+    <string name="m05" formatted="false">Enter a film title.</string>
+    <string name="m06" formatted="false">Enter a valid release year.</string>
+    <string name="m07" formatted="false">A film with this title and year is already in your journal.</string>
+    <string name="m08" formatted="false">Use existing</string>
+    <string name="m09" formatted="false">Keep separate</string>
+    <string name="m10" formatted="false">Edit title</string>
+    <string name="m11" formatted="false">Save title</string>
+    <string name="f01" formatted="false">Log again</string>
+    <string name="f02" formatted="false">Your viewings</string>
+    <string name="f03" formatted="false">Match film</string>
+    <string name="f04" formatted="false">Correct film</string>
+    <string name="f05" formatted="false">Delete film</string>
+    <string name="f06" formatted="false">Delete this viewing?</string>
+    <string name="f07" formatted="false">This cannot be undone.</string>
+    <string name="f08" formatted="false">This is the last viewing. The film will also be removed from your wall.</string>
+    <string name="f09" formatted="false">Delete this film and all {count} viewings?</string>
+    <string name="f10" formatted="false">Confirm match</string>
+    <string name="f11" formatted="false">Move {count} viewings from {oldTitle} to {newTitle}?</string>
+    <string name="f12" formatted="false">This film is already in your journal. Your viewing histories will be combined.</string>
+    <string name="f13" formatted="false">Your viewing entries will be kept.</string>
+    <string name="f14" formatted="false">Film updated</string>
+    <string name="f15" formatted="false">Viewing deleted</string>
+    <string name="f16" formatted="false">Film deleted</string>
+    <string name="f17" formatted="false">Add a note</string>
+    <string name="f18" formatted="false">Only in your journal</string>
+    <string name="f19" formatted="false">Your entries stay private unless you export them.</string>
+    <string name="f20" formatted="false">Couldn\'t update the film. Your original entries are unchanged.</string>
+    <string name="d01" formatted="false">Calendar</string>
+    <string name="d02" formatted="false">Timeline</string>
+    <string name="d03" formatted="false">No viewings on this day.</string>
+    <string name="d04" formatted="false">No dated viewings this month.</string>
+    <string name="d05" formatted="false">Viewings without a date</string>
+    <string name="d06" formatted="false">Add a date whenever you remember it.</string>
+    <string name="d07" formatted="false">Previous month</string>
+    <string name="d08" formatted="false">Next month</string>
+    <string name="d09" formatted="false">Choose month</string>
+    <string name="d10" formatted="false">Today</string>
+    <string name="d11" formatted="false">No undated viewings.</string>
+    <string name="r01" formatted="false">Monthly recap</string>
+    <string name="r02" formatted="false">Your month in films</string>
+    <string name="r03" formatted="false">Top rated by you</string>
+    <string name="r04" formatted="false">How your viewings felt</string>
+    <string name="r05" formatted="false">{filled} of {total} viewings</string>
+    <string name="r06" formatted="false">Add ratings to see your favorites.</string>
+    <string name="r07" formatted="false">No moods recorded yet.</string>
+    <string name="r08" formatted="false">A new month of memories starts with one film.</string>
+    <string name="r09" formatted="false">Viewings without a date aren\'t included.</string>
+    <string name="r10" formatted="false">Share recap</string>
+    <string name="r11" formatted="false">Latest rating this month</string>
+    <string name="c01" formatted="false">Recap card</string>
+    <string name="c02" formatted="false">Square</string>
+    <string name="c03" formatted="false">Story</string>
+    <string name="c04" formatted="false">Include film titles</string>
+    <string name="c05" formatted="false">This card excludes posters, private notes and companions.</string>
+    <string name="c06" formatted="false">Save image</string>
+    <string name="c07" formatted="false">Share</string>
+    <string name="c08" formatted="false">Creating card…</string>
+    <string name="c09" formatted="false">Couldn\'t create the card. Try again.</string>
+    <string name="c10" formatted="false">Saved to selected location</string>
+    <string name="c11" formatted="false">Couldn\'t save the image. Choose a location and try again.</string>
+    <string name="c12" formatted="false">Remembered with Clivune</string>
+    <string name="b01" formatted="false">Your data</string>
+    <string name="b02" formatted="false">Export backup</string>
+    <string name="b03" formatted="false">Restore backup</string>
+    <string name="b04" formatted="false">Clear image cache</string>
+    <string name="b05" formatted="false">Delete all data</string>
+    <string name="b06" formatted="false">Not backed up</string>
+    <string name="b07" formatted="false">Last backup: {date}</string>
+    <string name="b08" formatted="false">Uninstalling may remove your journal. Export a backup to keep a copy.</string>
+    <string name="b09" formatted="false">This backup includes private notes and companions. Keep the file safe.</string>
+    <string name="b10" formatted="false">Choose a Clivune backup file.</string>
+    <string name="b11" formatted="false">Checking backup…</string>
+    <string name="b12" formatted="false">This file isn\'t a valid Clivune backup.</string>
+    <string name="b13" formatted="false">This backup version isn\'t supported.</string>
+    <string name="b14" formatted="false">This backup is too large to restore.</string>
+    <string name="b15" formatted="false">Restore preview</string>
+    <string name="b16" formatted="false">Backup: {films} films, {viewings} viewings</string>
+    <string name="b17" formatted="false">On this device: {films} films, {viewings} viewings</string>
+    <string name="b18" formatted="false">Restoring replaces your current journal. It does not merge entries.</string>
+    <string name="b19" formatted="false">Replace data</string>
+    <string name="b20" formatted="false">This backup is empty. Restoring it will empty your journal.</string>
+    <string name="b21" formatted="false">Replace with empty backup</string>
+    <string name="b22" formatted="false">Restoring…</string>
+    <string name="b23" formatted="false">Backup restored</string>
+    <string name="b24" formatted="false">Restore failed. Your current journal is unchanged.</string>
+    <string name="b25" formatted="false">Backup saved</string>
+    <string name="b26" formatted="false">Couldn\'t save the backup. Your journal is unchanged.</string>
+    <string name="b27" formatted="false">Clear cached images? Your journal will stay.</string>
+    <string name="b28" formatted="false">Clear cache</string>
+    <string name="b29" formatted="false">Image cache cleared</string>
+    <string name="b30" formatted="false">Delete your journal from this device?</string>
+    <string name="b31" formatted="false">This removes all viewings, drafts and settings. Exported files won\'t be deleted.</string>
+    <string name="b32" formatted="false">Delete all</string>
+    <string name="b33" formatted="false">Finish or discard your draft before replacing your journal.</string>
+    <string name="b34" formatted="false">Couldn\'t read the file. Please choose it again.</string>
+    <string name="b35" formatted="false">This action couldn\'t be completed. Your journal is unchanged.</string>
+    <string name="t01" formatted="false">Appearance</string>
+    <string name="t02" formatted="false">System</string>
+    <string name="t03" formatted="false">Light</string>
+    <string name="t04" formatted="false">Dark</string>
+    <string name="t05" formatted="false">Reduce motion</string>
+    <string name="t06" formatted="false">Data &amp; credits</string>
+    <string name="t07" formatted="false">Help</string>
+    <string name="t08" formatted="false">Version {version}</string>
+    <string name="t09" formatted="false">Read privacy policy</string>
+    <string name="t10" formatted="false">Film searches and image requests are sent to our data service. Viewing notes stay on this device.</string>
+    <string name="t11" formatted="false">Contact support</string>
+    <string name="t12" formatted="false">This product uses the TMDB API but is not endorsed or certified by TMDB.</string>
+    <string name="t13" formatted="false">Why is a poster missing?</string>
+    <string name="t14" formatted="false">Some films have no poster, or the image is temporarily unavailable. Your viewing record is kept.</string>
+    <string name="t15" formatted="false">Can I watch films here?</string>
+    <string name="t16" formatted="false">Clivune helps you record films you\'ve watched. It doesn\'t stream films.</string>
+    <string name="t17" formatted="false">Couldn\'t open this link. Please try again.</string>
+    <string name="t18" formatted="false">Couldn\'t save this setting.</string>
+    <string name="t19" formatted="false">Exported files are not encrypted by Clivune.</string>
+    <string name="t20" formatted="false">Movie data and images</string>
+    <string name="t21" formatted="false">Why can\'t I find a film?</string>
+    <string name="t22" formatted="false">Try another title or year. You can also add the film manually.</string>
+    <string name="t23" formatted="false">How do I move my journal?</string>
+    <string name="t24" formatted="false">Export a backup in Your data, then restore it on your other device. Restoring replaces that device\'s journal.</string>
+    <string name="t25" formatted="false">No account. Your own journal.</string>
+    <string name="t26" formatted="false">Backups may include personal details. Only share them with people you trust.</string>
+    <string name="t27" formatted="false">Keep a copy before replacing your journal.</string>
+    <string name="b36" formatted="false">Viewing limit reached. Your existing journal is safe. You can still edit, export or delete entries.</string>
+    <string name="b37" formatted="false">This change exceeds the supported journal size. Your draft is kept.</string>
+    <string name="b38" formatted="false">Your journal is restored. Open a film and tap Load poster to fetch its image.</string>
+    <string name="f21" formatted="false">Load poster</string>
+    <string name="f22" formatted="false">Connect to the internet to load this poster.</string>
+    <string name="f23" formatted="false">Poster not loaded</string>
+    <string name="e40" formatted="false">Discard draft &amp; continue</string>
+    <string name="e41" formatted="false">This action affects your unfinished draft. Finish or discard it first.</string>
+    <string name="e42" formatted="false">The original entry has changed since this draft was saved.</string>
+    <string name="e43" formatted="false">Load current entry</string>
+    <string name="e44" formatted="false">Save draft as new</string>
+    <string name="e45" formatted="false">Reselect film</string>
+    <string name="e46" formatted="false">This film is no longer in your journal. Select a film to keep this draft.</string>
+    <string name="app_name" formatted="false">Clivune</string>
+    <string name="carousel" formatted="false">Carousel</string>
+    <string name="grid" formatted="false">Grid</string>
+    <string name="list" formatted="false">List</string>
+    <string name="demo_notice" formatted="false">Fictional design data · No production API</string>
+    <string name="provider_pending" formatted="false">Movie data service and poster licensing pending confirmation.</string>
+    <string name="privacy_pending" formatted="false">Privacy policy URL pending confirmation.</string>
+    <string name="support_pending" formatted="false">Support contact pending confirmation.</string>
+    <string name="credits_pending" formatted="false">Provider attribution pending confirmation.</string>
+    <string name="period_year" formatted="false">Year</string>
+    <string name="period_month" formatted="false">Month</string>
+    <plurals name="films"><item quantity="one">%d film</item><item quantity="other">%d films</item></plurals>
+    <plurals name="viewings"><item quantity="one">%d viewing</item><item quantity="other">%d viewings</item></plurals>
+<string name="mon">Mon</string>
+<string name="tue">Tue</string>
+<string name="wed">Wed</string>
+<string name="thu">Thu</string>
+<string name="fri">Fri</string>
+<string name="sat">Sat</string>
+<string name="sun">Sun</string>
+<string name="films_label">films</string><string name="viewings_label">viewings</string><string name="collection">Your collection</string><string name="confirmation_title">Film confirmation</string><string name="journal_title">Film journal</string><string name="memory_title">Viewing memory</string>    <string name="catalog_notice" formatted="false">Search English or Chinese film titles online. Wikidata provides brief factual descriptions; plot summaries and licensed posters are not included. Coverage may vary.</string>
+    <string name="catalog_credit" formatted="false">Movie metadata: Wikidata · CC0. Community maintained; check the title and year before adding.</string>
+    <string name="catalog_source" formatted="false">View source on Wikidata</string>
+    <string name="catalog_link_error" formatted="false">No browser is available to open this source.</string>
+    <string name="catalog_privacy" formatted="false">Film search sends your search text and IP address to Wikidata (Wikimedia). Viewing dates, ratings, thoughts and private notes stay on this device. No account or API key is used. Wikimedia privacy policy: https://foundation.wikimedia.org/wiki/Policy:Privacy_policy</string>
+    <string name="site_test_notice" formatted="false">Local test catalogue · Search imported amj51.com movie titles and see bundled posters. This is a limited snapshot, not a live website search.</string>
+    <string name="site_test_credit" formatted="false">Source: amj51.com · Imported for UI testing. Website details are not independently verified. Poster permissions and production data use remain pending.</string>
+    <string name="site_test_empty" formatted="false">No match in the local test catalogue. Try a shorter Chinese title, such as Klara or Inception, or add the film manually.</string>
+    <string name="saved_films" formatted="false">Your films</string>
+</resources>

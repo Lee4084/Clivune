@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="i03" formatted="false">Your viewing diary stays on this device. This test catalogue searches offline.</string>
+    <string name="catalog_privacy" formatted="false">This Debug build searches bundled test movie data and posters on your device. Search text, viewing dates, ratings and private notes are not sent to a movie data service.</string>
+</resources>
