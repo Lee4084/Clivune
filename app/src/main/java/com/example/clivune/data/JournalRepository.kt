@@ -11,21 +11,30 @@ import java.io.File
 
 private val Context.preferences by preferencesDataStore("clivune_preferences")
 private val Context.demoPreferences by preferencesDataStore("clivune_demo_preferences")
-class JournalRepository(private val context: Context, val demo: Boolean) {
-    private val db=Room.databaseBuilder(context,JournalDatabase::class.java,if(demo) "design-demo.db" else "journal.db").build()
+class JournalRepository(private val context: Context, val demo: Boolean, databaseName:String=if(demo)"design-demo.db"else"journal.db"):java.io.Closeable {
+    private val db=Room.databaseBuilder(context,JournalDatabase::class.java,databaseName)
+        .addMigrations(object:androidx.room.migration.Migration(1,2){override fun migrate(db:androidx.sqlite.db.SupportSQLiteDatabase){db.execSQL("CREATE TABLE IF NOT EXISTS `watchlist` (`id` TEXT NOT NULL, `payload` TEXT NOT NULL, PRIMARY KEY(`id`))")}}).build()
     private val dao=db.store()
     private val prefs=if(demo)context.demoPreferences else context.preferences
     private val temporary=File(context.cacheDir,"validation").apply { mkdirs() }
     fun load(): Journal {
         val films=dao.films().map { row ->
-            val j=org.json.JSONObject(row.payload)
-            BackupCodec.parseFilm(row.payload).copy(pendingRestore=j.optBoolean("pendingRestore"),art=j.optInt("art"),overview=j.optString("overview"))
+            FilmMetadataCodec.decode(row.payload)
         }
         return Journal(films,dao.viewings().map { BackupCodec.parseViewing(it.payload) }).also{it.validate()}
     }
     fun draft()=dao.draft()?.let { BackupCodec.parseDraft(it.payload) }
     fun putDraft(draft: Draft?) { if(draft==null)dao.clearDraft() else dao.putDraft(JournalDatabase.DraftRow().also{it.payload=BackupCodec.draftJson(draft)}) }
-    fun commit(journal: Journal, preferences: Preferences, clearDraft: Boolean = false) {
+    fun watchlist():Watchlist=Watchlist(dao.watchlist().map{WatchlistCodec.parse(it.payload)}).also{it.validate()}
+    private fun writeWatchlist(list:Watchlist){
+        list.validate();dao.clearWatchlist();dao.putWatchlist(list.entries.map{p->JournalDatabase.WatchRow().also{it.id=p.film.id;it.payload=WatchlistCodec.json(p)}})
+    }
+    fun updateWatchlist(transform:(Watchlist)->Watchlist):Watchlist {
+        var saved=Watchlist()
+        db.runInTransaction{saved=transform(watchlist());writeWatchlist(saved)}
+        return saved
+    }
+    fun commit(journal: Journal, preferences: Preferences, clearDraft: Boolean = false, watchlist:Watchlist?=null) {
         // Validate a stream on disk before the only database transaction.
         val file=File.createTempFile("commit", ".json", temporary)
         try {
@@ -33,9 +42,10 @@ class JournalRepository(private val context: Context, val demo: Boolean) {
             file.inputStream().use { BackupCodec.read(it) }
             db.runInTransaction {
                 dao.clearViewings();dao.clearFilms()
-                dao.putFilms(journal.films.map{f -> JournalDatabase.FilmRow().also { it.id=f.id;it.payload=org.json.JSONObject(BackupCodec.filmJson(f)).put("pendingRestore",f.pendingRestore).put("art",f.art).put("overview",f.overview).toString() }})
+                dao.putFilms(journal.films.map{f -> JournalDatabase.FilmRow().also { it.id=f.id;it.payload=FilmMetadataCodec.encode(f) }})
                 dao.putViewings(journal.viewings.map { v -> JournalDatabase.ViewingRow().also{it.id=v.id;it.filmId=v.filmId;it.payload=BackupCodec.viewingJson(v)} })
                 if(clearDraft)dao.clearDraft()
+                if(watchlist!=null)writeWatchlist(watchlist)
             }
         } finally {file.delete()}
     }
@@ -46,5 +56,6 @@ class JournalRepository(private val context: Context, val demo: Boolean) {
     suspend fun savePreferences(p: Preferences) {
         prefs.edit{it[stringPreferencesKey("appearance")]=p.appearance;it[booleanPreferencesKey("motion")]=p.reduceMotion;it[stringPreferencesKey("wall")]=p.wallMode;it[booleanPreferencesKey("welcome")]=p.onboarding;if(p.lastBackup==null)it.remove(stringPreferencesKey("backup"))else it[stringPreferencesKey("backup")]=p.lastBackup}
     }
-    fun clearCache(){ File(context.cacheDir,"share").deleteRecursively();temporary.listFiles()?.forEach { it.delete() } }
+    fun clearCache(){ com.example.clivune.catalog.OnlinePosters.clear(context);com.example.clivune.catalog.JustWatchPosters.clear(context); File(context.cacheDir,"share").deleteRecursively();temporary.listFiles()?.forEach { it.delete() } }
+    override fun close(){db.close()}
 }

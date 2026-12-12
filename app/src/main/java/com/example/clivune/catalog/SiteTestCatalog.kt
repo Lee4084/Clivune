@@ -26,7 +26,7 @@ class SiteTestCatalog(private val context:Context):CatalogProvider {
             val films=entries().filter{(year==null || it.film.year==year) &&
                 (normalize(it.film.title).contains(text) || normalize(it.aliases).contains(text))}
                 .sortedBy{if(normalize(it.film.title)==text)0 else 1}.take(40).map{it.film}
-            if(films.isEmpty())SearchState.Empty else SearchState.Content(films)
+            if(films.isEmpty())SearchState.Empty else SearchState.Content(films,SearchOrigin.LOCAL)
         }catch(e:kotlinx.coroutines.CancellationException){throw e}
         catch(e:Exception){SearchState.PageError}
     }

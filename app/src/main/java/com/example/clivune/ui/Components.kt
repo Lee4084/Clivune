@@ -29,6 +29,8 @@ import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlin.math.*
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
 
 fun copy(context: Context, key: String, vararg values: Pair<String,Any>): String {
     val id=uiStringId(key)
@@ -79,6 +81,8 @@ private fun Modifier.toggleableCompat(value:Boolean,onChange:(Boolean)->Unit)=th
     fun path(vararg p:Float){val q=Path();q.moveTo(p[0]*k,p[1]*k);for(i in 2 until p.size step 2)q.lineTo(p[i]*k,p[i+1]*k);drawPath(q,color,style=stroke)}
     when(name){
       "back"->path(15f,5f,8f,12f,15f,19f)
+      "bookmark"->{path(6f,3f,18f,3f,18f,21f,12f,17f,6f,21f,6f,3f)}
+      "bell"->{drawArc(color,180f,180f,false,Offset(6*k,4*k),Size(12*k,14*k),style=stroke);path(6f,11f,6f,16f,4f,18f,20f,18f,18f,16f,18f,11f);drawArc(color,0f,180f,false,Offset(9*k,18*k),Size(6*k,4*k),style=stroke)}
       "plus"->{path(12f,4f,12f,20f);path(4f,12f,20f,12f)}
       "search"->{drawCircle(color,7*k,Offset(10*k,10*k),style=stroke);path(15f,15f,21f,21f)}
       "settings"->{drawCircle(color,8*k,center,style=stroke);drawCircle(color,3*k,center,style=stroke);for(i in 0..7){val a=i*PI/4;drawLine(color,center+Offset((cos(a)*8*k).toFloat(),(sin(a)*8*k).toFloat()),center+Offset((cos(a)*11*k).toFloat(),(sin(a)*11*k).toFloat()),1.8f*k)}}
@@ -107,10 +111,10 @@ private fun Modifier.toggleableCompat(value:Boolean,onChange:(Boolean)->Unit)=th
 }}
 @Composable private fun rememberSitePoster(film:Film,enabled:Boolean=true):ImageBitmap?{
     val context=LocalContext.current
-    val bitmap by produceState<ImageBitmap?>(null,film.source,film.providerId,enabled){
+    val bitmap by produceState<ImageBitmap?>(null,film.source,film.providerId,film.details?.posterUrl,enabled){
         value=null
-        if(enabled && com.example.clivune.BuildConfig.DEBUG && film.source=="amj51" && film.providerId!=null){
-            value=try{com.example.clivune.catalog.SiteTestCatalog.poster(context,film.providerId)?.asImageBitmap()}
+        if(enabled && com.example.clivune.BuildConfig.DEBUG && film.source in listOf("amj51","wikidata","justwatch") && film.providerId!=null){
+            value=try{withContext(kotlinx.coroutines.Dispatchers.IO){when(film.source){"amj51"->com.example.clivune.catalog.SiteTestCatalog.poster(context,film.providerId);"justwatch"->withTimeout(30_000){com.example.clivune.catalog.JustWatchPosters.poster(context,film)};else->withTimeout(30_000){com.example.clivune.catalog.OnlinePosters.poster(context,film.providerId)}}}?.asImageBitmap()}
             catch(e:kotlinx.coroutines.CancellationException){throw e}
             catch(e:Exception){null}
         }
@@ -124,7 +128,7 @@ private fun Modifier.toggleableCompat(value:Boolean,onChange:(Boolean)->Unit)=th
         PosterHalo(Modifier.matchParentSize().padding(0.dp))
         Box(Modifier.padding(4.dp).fillMaxWidth().aspectRatio(2f/3f).border(1.dp,Brush.linearGradient(listOf(ElectricCyan.copy(alpha=.7f),Violet.copy(alpha=.5f))),RoundedCornerShape(19.dp)).padding(3.dp).clip(RoundedCornerShape(16.dp))){
             if(posterImage!=null){
-                Image(posterImage,contentDescription=film.title,modifier=Modifier.fillMaxSize().background(Ink),contentScale=androidx.compose.ui.layout.ContentScale.Fit)
+                Image(posterImage,contentDescription=film.title,modifier=Modifier.fillMaxSize().background(Ink),contentScale=androidx.compose.ui.layout.ContentScale.Crop)
             } else {
                 CoverArtwork(film,Modifier.matchParentSize())
                 if(film.art==0 || film.pendingRestore)Column(Modifier.fillMaxSize().padding(12.dp),verticalArrangement=Arrangement.Center){
@@ -170,7 +174,7 @@ private fun Modifier.toggleableCompat(value:Boolean,onChange:(Boolean)->Unit)=th
     Box(Modifier.width(width).aspectRatio(2f/3f)){
         PosterHalo(Modifier.matchParentSize())
         Box(Modifier.fillMaxSize().clip(RoundedCornerShape(9.dp)).border(1.dp,MaterialTheme.colorScheme.outline,RoundedCornerShape(9.dp))){
-            if(image!=null)Image(image,contentDescription=film.title,modifier=Modifier.fillMaxSize().background(Ink),contentScale=androidx.compose.ui.layout.ContentScale.Fit)
+            if(image!=null)Image(image,contentDescription=film.title,modifier=Modifier.fillMaxSize().background(Ink),contentScale=androidx.compose.ui.layout.ContentScale.Crop)
             else {CoverArtwork(film,Modifier.matchParentSize());if(film.art==0)Text(film.title,color=Color.White,style=MaterialTheme.typography.labelSmall,modifier=Modifier.padding(4.dp))}
         }
     }
@@ -224,8 +228,29 @@ private fun Modifier.toggleableCompat(value:Boolean,onChange:(Boolean)->Unit)=th
     }
 }
 
+@Composable fun FilmFacts(film:Film){
+    val details=film.details?:return
+    if(!details.complete)return
+    var cast by androidx.compose.runtime.saveable.rememberSaveable(film.id){mutableStateOf(false)}
+    if(details.directors.isEmpty() && details.runtimeMinutes==null && details.genres.isEmpty() && details.cast.isEmpty())return
+    Panel {
+        Section(c("jw_details_heading"))
+        if(details.directors.isNotEmpty()){Hint(c("jw_director"));Text(details.directors.joinToString(", "))}
+        details.runtimeMinutes?.let{Hint(c("jw_runtime"));Text("$it min")}
+        if(details.genres.isNotEmpty()){Hint(c("jw_genres"));Text(details.genres.joinToString(" · "))}
+        if(details.cast.isNotEmpty()){TextButton({cast=!cast}){Text(c("jw_cast"))};if(cast)Text(details.cast.joinToString(", "))}
+    }
+}
 @Composable fun CatalogCredit(film:Film){
     if(film.source=="amj51")Hint(c("site_test_credit"))
+    if(film.source=="justwatch"){
+        val handler=androidx.compose.ui.platform.LocalUriHandler.current
+        val context=LocalContext.current
+        val error=c("jw_failed")
+        Hint(c("jw_credit"))
+        val path=film.details?.sourcePath?.takeIf{com.example.clivune.catalog.JustWatchUrls.safePath(it)}
+        TextButton({runCatching{handler.openUri(path?.let{com.example.clivune.catalog.JustWatchUrls.page(it)}?:com.example.clivune.catalog.JustWatchLink.search(film.title,"us"))}.onFailure{android.widget.Toast.makeText(context,error,android.widget.Toast.LENGTH_SHORT).show()}}){Text(c(if(path!=null)"jw_source"else "jw_open"))}
+    }
     if(film.source=="wikidata"){
         val uriHandler=androidx.compose.ui.platform.LocalUriHandler.current
         val context=androidx.compose.ui.platform.LocalContext.current

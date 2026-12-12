@@ -29,7 +29,7 @@ import java.time.*
         Action(c("i05"),onClick=onStart);TextButton(onPrivacy,Modifier.align(Alignment.CenterHorizontally)){Text(c("i06"))}
     }
 }
-@Composable fun WallScreen(vm:JournalViewModel,filter:Filter,scrollState:ScrollState,onFilter:()->Unit,onClear:()->Unit,onFilm:(Film)->Unit,onAdd:()->Unit,onResume:()->Unit){
+@Composable fun WallScreen(vm:JournalViewModel,filter:Filter,scrollState:ScrollState,onFilter:()->Unit,onClear:()->Unit,onFilm:(Film)->Unit,onAdd:()->Unit,onResume:()->Unit,onWatchlist:(()->Unit)?=null){
     var query by rememberSaveable{mutableStateOf("")}
     val cards=vm.journal.wall(filter.copy(query=query))
     val favoriteLabel=c("g27")
@@ -37,6 +37,7 @@ import java.time.*
         Column(Modifier.weight(1f).verticalScroll(scrollState)) {
         Column(Modifier.padding(horizontal=20.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
             Heading(c("g02"));SummaryStrip(listOf(cards.size.toString() to c("films_label"),cards.sumOf{it.events.size}.toString() to c("viewings_label")))
+            if(onWatchlist!=null)Surface(onClick=onWatchlist,shape=RoundedCornerShape(18.dp),color=MaterialTheme.colorScheme.primaryContainer){Row(Modifier.fillMaxWidth().padding(14.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)){Mark("bookmark",color=MaterialTheme.colorScheme.primary);Column(Modifier.weight(1f)){Text(c("wl_entry"),style=MaterialTheme.typography.labelLarge);Hint(c("wl_entry_hint"))};Text(vm.watchlist.entries.size.toString(),style=MaterialTheme.typography.titleMedium)}}
             if(vm.draft!=null)Panel{Hint(c("e30"));TextButton(onResume){Text(c("e26"))}}
             Field(query,{query=it},c("w01"),placeholder=c("w01"))
             Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){Secondary(filter.month?.let{monthLabel(it)}?:filter.year?.toString()?:c("w02"),onClick=onFilter);Secondary(c("w03"),onClick=onFilter)}
@@ -89,9 +90,10 @@ import java.time.*
             Poster(film,Modifier.widthIn(max=152.dp).fillMaxWidth().align(Alignment.CenterHorizontally))
             Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){Column(Modifier.weight(1f)){Heading(film.title);Hint(film.year?.toString()?:c("g22"))};IconAction(if(film.favorite)"heart-filled"else"heart",c(if(film.favorite)"g28"else "g27")){vm.mutate({it.copy(films=it.films.map{f->if(f.id==film.id)f.copy(favorite=!f.favorite)else f})})}}
             if(film.overview.isNotBlank())Text(film.overview)
+            FilmFacts(film)
             CatalogCredit(film)
             SummaryStrip(listOf(entries.size.toString() to viewingCount(entries.size).substringAfter(' '),(entries.firstOrNull()?.date?.let{java.time.LocalDate.parse(it).format(java.time.format.DateTimeFormatter.ofPattern("MMM d",java.util.Locale.US))}?:c("g20")) to c("w14","date" to "").trim(),(entries.firstOrNull()?.rating?.let{"$it/5"}?:c("g21")) to c("g26")))
-            if(film.pendingRestore && film.source!="amj51"){Secondary(c("f21")){vm.error="s09"};Hint(c("provider_pending"))}
+            if(film.pendingRestore && film.source !in listOf("amj51","justwatch")){Secondary(c("f21")){vm.error="s09"};Hint(c("provider_pending"))}
             Secondary(c("g29"),onClick=onOptions)
             Section(c("f02"));entries.forEach{event->ViewingRow(film,event,showFilm=false){onEvent(event)}}
             Spacer(Modifier.height(12.dp))

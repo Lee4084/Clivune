@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="i03" formatted="false">Your viewing diary stays on this device. This test catalogue searches offline.</string>
-    <string name="catalog_privacy" formatted="false">This Debug build searches bundled test movie data and posters on your device. Search text, viewing dates, ratings and private notes are not sent to a movie data service.</string>
+    <string name="i03" formatted="false">Your viewing diary stays on this device. Online film search and posters need an internet connection.</string>
+    <string name="catalog_privacy" formatted="false">Local matches stay offline. If there is no local match, search text is sent to Wikidata. Online posters request public movie IDs from Wikidata and images from Wikipedia/Wikimedia; these services receive your IP address and connection information. Viewing dates, ratings and private notes are not sent. Online poster loading is for this test build.</string>
 </resources>

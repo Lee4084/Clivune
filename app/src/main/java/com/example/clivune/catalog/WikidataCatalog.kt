@@ -67,9 +67,12 @@ class WikidataCatalog(
                 }.also{ synchronized(cache){cache[key]=Cached(System.nanoTime(),it)} }
             }
             currentCoroutineContext().ensureActive()
-            films.filter{year==null || it.year==year}.let{if(it.isEmpty())SearchState.Empty else SearchState.Content(it)}
+            films.filter{year==null || it.year==year}.let{if(it.isEmpty())SearchState.Empty else SearchState.Content(it,SearchOrigin.ONLINE)}
         }catch(e:CancellationException){throw e}
         catch(e:CatalogHttpException){when(e.status){429->{blockedUntil=System.nanoTime()+30_000_000_000L;SearchState.RateLimited};403,401,503->SearchState.Unavailable;else->SearchState.PageError}}
+        // A reachable network can still fail to connect to this particular service.
+        catch(e:java.net.SocketTimeoutException){SearchState.Unavailable}
+        catch(e:javax.net.ssl.SSLException){SearchState.Unavailable}
         catch(e:IOException){SearchState.Offline}
         catch(e:Exception){SearchState.PageError}
     }
@@ -82,7 +85,7 @@ class WikidataCatalog(
         return result
     }
     private suspend fun entities(ids:Set<String>,props:String):Map<String,JSONObject> {
-        val result=json(mapOf("action" to "wbgetentities","ids" to ids.joinToString("|"),"props" to props,"languages" to "en|zh|zh-hans|zh-hant")).getJSONObject("entities")
+        val result=json(mapOf("action" to "wbgetentities","ids" to ids.joinToString("|"),"props" to props,"languages" to "en|mul|zh|zh-hans|zh-hant")).getJSONObject("entities")
         return ids.mapNotNull{id->result.optJSONObject(id)?.takeUnless{it.has("missing") }?.let{id to it}}.toMap()
     }
     private fun values(entity:JSONObject,property:String):List<Any> {
@@ -92,7 +95,7 @@ class WikidataCatalog(
     private fun entityIds(e:JSONObject,p:String)=values(e,p).mapNotNull{(it as? JSONObject)?.optString("id")?.takeIf{id->id.matches(Regex("Q[1-9][0-9]*"))}}.toSet()
     private fun localized(e:JSONObject,prop:String,langs:List<String>)=langs.firstNotNullOfOrNull{e.optJSONObject(prop)?.optJSONObject(it)?.optString("value")?.takeIf{v->v.isNotBlank()}}?.take(500)
     private fun toFilm(id:String,e:JSONObject):Film? {
-        val english=localized(e,"labels",listOf("en"))
+        val english=localized(e,"labels",listOf("en","mul"))
         val chinese=localized(e,"labels",listOf("zh-hans","zh","zh-hant"))
         val title=english?:return null
         val en=localized(e,"descriptions",listOf("en"))
@@ -108,7 +111,7 @@ internal object WikidataHttp {
         try {
             connection.connectTimeout=12_000;connection.readTimeout=15_000
             connection.instanceFollowRedirects=false
-            connection.setRequestProperty("User-Agent","Clivune/1.0 (Android; personal film journal; Wikidata metadata client)")
+            connection.setRequestProperty("User-Agent","Clivune/1.0 (Android movie journal; mailto:clivuneapp@gmail.com)")
             connection.setRequestProperty("Accept","application/json")
             val status=connection.responseCode
             if(status!=200)throw CatalogHttpException(status)

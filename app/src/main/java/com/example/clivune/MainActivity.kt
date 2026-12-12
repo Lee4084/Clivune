@@ -17,7 +17,7 @@ class MainActivity:ComponentActivity(){
             val vm:JournalViewModel=viewModel(factory=object:ViewModelProvider.Factory{
                 @Suppress("UNCHECKED_CAST") override fun <T:ViewModel> create(modelClass:Class<T>):T=JournalViewModel(application,demo,BuildConfig.DEBUG && (!demo || intent.getBooleanExtra("siteTest",false))) as T
             })
-            ClivuneApp(vm,previewPage)
+            ClivuneApp(vm,previewPage,intent.getStringExtra("watchFilm"))
         }
     }
 }

@@ -1,0 +1,15 @@
+<resources>
+    <string name="jw_results">Top film matches · JustWatch (US)</string>
+    <string name="jw_search_notice">Search the local catalogue first, then JustWatch online. Public search returns a limited set of top matches. Enter an English film title and check the year.</string>
+    <string name="jw_empty">No matching film in the returned results. Try a more specific title or a different year, or add it manually.</string>
+    <string name="jw_loading_details">Loading film details…</string>
+    <string name="jw_details_failed">Additional details could not be loaded. You can retry or save the available title and year.</string>
+    <string name="jw_details_heading">Film details</string>
+    <string name="jw_director">Director</string>
+    <string name="jw_runtime">Runtime</string>
+    <string name="jw_genres">Genres</string>
+    <string name="jw_cast">Cast</string>
+    <string name="jw_credit">Film information: JustWatch · United States. Check the title and year before adding.</string>
+    <string name="jw_source">View source on JustWatch</string>
+    <string name="jw_search_privacy">If a title is not in the local catalogue, the search text is sent to JustWatch. Opening a result requests its public film page. Posters are downloaded from images.justwatch.com into a limited private cache. These services receive your IP address and connection information. Viewing dates, ratings, reminders and private notes are not sent. No account or API key is used. Online posters are enabled for this test build. JustWatch privacy policy: https://www.justwatch.com/us/privacy-policy</string>
+</resources>

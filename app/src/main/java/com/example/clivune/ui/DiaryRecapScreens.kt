@@ -41,7 +41,7 @@ import java.time.*
             SegmentedControl(listOf(c("d01"),c("d02")),if(mode=="Calendar")0 else 1){mode=if(it==0)"Calendar"else "Timeline"}
             if(mode=="Calendar"){
                 BoxWithConstraints {
-                    val calendarWidth=maxOf(maxWidth,if(LocalDensity.current.fontScale>=1.5f)504.dp else 336.dp)
+                    val calendarWidth=if(LocalDensity.current.fontScale>=1.5f)maxOf(maxWidth,504.dp)else maxWidth
                     Box(Modifier.horizontalScroll(rememberScrollState())) { Panel(Modifier.width(calendarWidth),contentPadding=PaddingValues(horizontal=0.dp,vertical=16.dp)){
                     Row(Modifier.fillMaxWidth()){listOf("mon","tue","wed","thu","fri","sat","sun").forEach{Text(c(it),Modifier.weight(1f),style=MaterialTheme.typography.labelSmall)}}
                     val offset=month.atDay(1).dayOfWeek.value-1

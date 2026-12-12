@@ -38,9 +38,10 @@ import com.example.clivune.core.*
         }
     }
 }
-@Composable fun SettingsScreen(vm:JournalViewModel,onData:()->Unit,onInfo:(String)->Unit,onFilm:(Film)->Unit){
+@Composable fun SettingsScreen(vm:JournalViewModel,onData:()->Unit,onInfo:(String)->Unit,onFilm:(Film)->Unit,onWatchlist:(()->Unit)?=null){
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
         Heading(c("g05"))
+        if(onWatchlist!=null)Panel{SettingsLink(c("wl_title"),onWatchlist)}
         SavedFilmIcons(vm.journal,onFilm=onFilm)
         Panel{Section(c("t01"));SegmentedControl(listOf(c("t02"),c("t03"),c("t04")),listOf("System","Light","Dark").indexOf(vm.preferences.appearance)){vm.updatePreferences(vm.preferences.copy(appearance=listOf("System","Light","Dark")[it]))};Toggle(c("t05"),vm.preferences.reduceMotion){vm.updatePreferences(vm.preferences.copy(reduceMotion=it))}}
         Panel{SettingsLink(c("b01"),onData);HorizontalDivider();SettingsLink(c("i06")){onInfo("Privacy")};HorizontalDivider();SettingsLink(c("t06")){onInfo("Data & credits")};HorizontalDivider();SettingsLink(c("t07")){onInfo("Help")}}
@@ -52,9 +53,10 @@ import com.example.clivune.core.*
         Heading(c("b01"));if(vm.notice=="b23")Hint(c("b38"))
         SummaryStrip(listOf(vm.journal.films.size.toString() to filmCount(vm.journal.films.size).substringAfter(' '),vm.journal.viewings.size.toString() to viewingCount(vm.journal.viewings.size).substringAfter(' ')))
         SavedFilmIcons(vm.journal,enabled=!busy,onFilm=onFilm)
+        Hint("${c("wl_title")} · ${filmCount(vm.watchlist.entries.size)}")
         Panel{
             Hint(vm.preferences.lastBackup?.let{c("b07","date" to java.time.Instant.parse(it).atZone(java.time.ZoneId.systemDefault()).format(java.time.format.DateTimeFormatter.ofPattern("MMM d, uuuu",java.util.Locale.US)))}?:c("b06"))
-            Hint(c("b09"));Hint(c("t19"))
+            Hint(c("b09"));Hint(c("t19"));Hint(c("wl_backup_note"))
             if(busy){CircularProgressIndicator();Hint(c("g11"))}
             Action(c("b02"),enabled=!busy,onClick=onExport);Secondary(c("b03"),modifier=Modifier.fillMaxWidth(),enabled=!busy,onClick=onRestore)
         }
@@ -67,8 +69,8 @@ import com.example.clivune.core.*
         SegmentedControl(listOf(c("i06"),c("t06"),c("t07")),listOf("Privacy","Data & credits","Help").indexOf(tab)){onTab(listOf("Privacy","Data & credits","Help")[it])}
         Heading(tab)
         when(tab){
-            "Privacy"->{Panel{Text(c("t25"));Text(c("i03"));Text(c("catalog_privacy"));Text(c("t26"));Text(c("t19"));Text(c("b31"))};Hint(c("privacy_pending"));Secondary(c("t09"),enabled=false,onClick=onUnavailable)}
-            "Data & credits"->{Section(c("t20"));Text(c(if(com.example.clivune.BuildConfig.DEBUG)"site_test_notice"else "catalog_notice"));Hint(c(if(com.example.clivune.BuildConfig.DEBUG)"site_test_credit"else "catalog_credit"));Text(c("catalog_privacy"));Hint(c("demo_notice"));Text(c("i04"))}
+            "Privacy"->{Panel{Text(c("t25"));Text(c("i03"));Text(c(if(com.example.clivune.BuildConfig.DEBUG)"jw_search_privacy"else "catalog_privacy"));Text(c("wl_privacy"));Text(c("jw_privacy"));Text(c("t26"));Text(c("t19"));Text(c("b31"))};Hint(c("privacy_pending"));Secondary(c("t09"),enabled=false,onClick=onUnavailable)}
+            "Data & credits"->{Section(c("t20"));Text(c(if(com.example.clivune.BuildConfig.DEBUG)"jw_search_notice"else "catalog_notice"));Hint(c(if(com.example.clivune.BuildConfig.DEBUG)"site_test_credit"else "catalog_credit"));if(com.example.clivune.BuildConfig.DEBUG)Hint(c("jw_credit"));Text(c(if(com.example.clivune.BuildConfig.DEBUG)"jw_search_privacy"else "catalog_privacy"));Hint(c("demo_notice"));Text(c("i04"))}
             else->{listOf("t13" to "t14","t21" to "t22","t23" to "t24","t15" to "t16").forEach{(q,a)->Panel{Section(c(q));Text(c(a))}};Hint(c("support_pending"));Secondary(c("t11"),enabled=false,onClick=onUnavailable)}
         }
     }

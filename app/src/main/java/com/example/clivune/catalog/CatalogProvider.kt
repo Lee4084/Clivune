@@ -3,10 +3,12 @@ package com.example.clivune.catalog
 import com.example.clivune.core.*
 import kotlinx.coroutines.delay
 
+enum class SearchOrigin { DEMO, LOCAL, ONLINE }
+
 sealed interface SearchState {
     data object Idle: SearchState
     data object Loading: SearchState
-    data class Content(val films: List<Film>): SearchState
+    data class Content(val films: List<Film>,val origin:SearchOrigin=SearchOrigin.DEMO): SearchState
     data object Empty: SearchState
     data object Offline: SearchState
     data object Unavailable: SearchState

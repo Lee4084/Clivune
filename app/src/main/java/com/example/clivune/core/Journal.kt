@@ -6,7 +6,10 @@ import java.util.UUID
 
 fun uuid(): String = UUID.randomUUID().toString()
 fun characters(s: String) = s.codePointCount(0, s.length)
-data class Film(val id: String = uuid(), val title: String, val year: Int? = null, val source: String = "manual", val providerId: String? = null, val favorite: Boolean = false, val createdAt: String = java.time.Instant.now().toString(), val updatedAt: String = createdAt, val pendingRestore: Boolean = false, val overview: String = "", val art: Int = 0, val originalTitle: String? = null)
+data class FilmDetails(val sourcePath:String,val posterUrl:String?=null,val directors:List<String> = emptyList(),val cast:List<String> = emptyList(),val genres:List<String> = emptyList(),val runtimeMinutes:Int?=null,val complete:Boolean=false)
+data class Film(val id: String = uuid(), val title: String, val year: Int? = null, val source: String = "manual", val providerId: String? = null, val favorite: Boolean = false, val createdAt: String = java.time.Instant.now().toString(), val updatedAt: String = createdAt, val pendingRestore: Boolean = false, val overview: String = "", val art: Int = 0, val originalTitle: String? = null,val details:FilmDetails?=null)
+fun Film.enrichedWith(other:Film):Film = if(source=="justwatch" && source==other.source && providerId!=null && providerId==other.providerId && other.details?.complete==true)
+    copy(overview=other.overview,details=other.details,pendingRestore=false)else this
 data class Viewing(val id: String = uuid(), val filmId: String, val date: String? = LocalDate.now().toString(), val rating: Int? = null, val setting: String? = null, val mood: String? = null, val companions: String = "", val thought: String = "", val note: String = "", val createdAt: String = java.time.Instant.now().toString(), val updatedAt: String = createdAt)
 data class Draft(val film: Film, val entry: Viewing, val editing: Boolean = false, val baseUpdatedAt: String? = null, val existingFilm: Boolean = false, val needsReselection: Boolean = false)
 // A stale edit becomes a distinct event. A missing film cannot be silently resurrected.
@@ -44,7 +47,7 @@ data class Journal(val films: List<Film> = emptyList(), val viewings: List<Viewi
         require(entry.setting == null || entry.setting in settings)
         require(entry.mood == null || entry.mood in moods)
         require(viewings.any { it.id == entry.id } || viewings.size < 10000) { "B36" }
-        val result = copy(films = if (films.any { it.id == film.id }) films else films + film,
+        val result = copy(films = if (films.any { it.id == film.id }) films.map{if(it.id==film.id)it.enrichedWith(film)else it} else films + film,
             viewings = viewings.filterNot { it.id == entry.id } + entry)
         result.validate()
         return result
@@ -70,11 +73,12 @@ data class Journal(val films: List<Film> = emptyList(), val viewings: List<Viewi
         films.forEach { f ->
             require(UUID.fromString(f.id).toString()==f.id); java.time.Instant.parse(f.createdAt); java.time.Instant.parse(f.updatedAt)
             require(f.originalTitle == null || characters(f.originalTitle) <= 500)
-            require(f.source in listOf("manual", "demo", "tmdb", "wikidata", "amj51"))
+            require(f.source in listOf("manual", "demo", "tmdb", "wikidata", "amj51", "justwatch"))
             require(f.title.isNotBlank() && characters(f.title) <= if(f.source == "manual") 120 else 500)
             require(f.source == "manual" && f.providerId == null || f.source != "manual" && !f.providerId.isNullOrBlank() && characters(f.providerId) <= 128)
             require(f.source != "amj51" || f.providerId?.matches(Regex("[1-9][0-9]*"))==true)
             require(f.source != "wikidata" || f.providerId?.matches(Regex("Q[1-9][0-9]*"))==true)
+            require(f.source != "justwatch" || f.providerId?.matches(Regex("tm[1-9][0-9]{0,11}"))==true)
             require(f.source != "manual" || f.year == null || f.year in 1888..LocalDate.now().year + 5)
             require(f.id in referencedFilms)
         }

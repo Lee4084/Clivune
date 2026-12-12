@@ -22,7 +22,7 @@ import java.time.*
     LaunchedEffect(query,year){if(!invalidYear && characters(query)<=120)vm.search(query,year.toIntOrNull())}
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
         Heading(c(if(correct==null)"s01" else "s14"))
-        if(vm.siteTest)Hint(c("site_test_notice"))else if(vm.demo)Hint(c("demo_notice"))else Hint(c("catalog_notice"))
+        if(vm.siteTest)Hint(c("jw_search_notice"))else if(vm.demo)Hint(c("demo_notice"))else Hint(c("catalog_notice"))
         if(correct!=null){FilmIdentity(correct);Hint(c("f11","count" to vm.journal.viewings.count{it.filmId==correct.id},"oldTitle" to correct.title,"newTitle" to c("s14")))}
         Field(query,{query=it},c("s02"),max=120,error=if(characters(query)>120)"e24" else null)
         if(query.isNotBlank())TextButton({query=""}){Text(c("s13"))}
@@ -30,22 +30,26 @@ import java.time.*
         if(!invalidYear && characters(query)<=120)when(val state=vm.search){
             SearchState.Idle->Hint(c("s05"))
             SearchState.Loading->{CircularProgressIndicator();Hint(c("g11"))}
-            SearchState.Empty->{Section(c("s06"));Hint(c(if(vm.siteTest)"site_test_empty"else "s07"))}
+            SearchState.Empty->{Section(c("s06"));Hint(c(if(vm.siteTest)"jw_empty"else "s07"))}
             SearchState.Offline->ErrorText("s08")
             SearchState.Unavailable->ErrorText("s09")
             SearchState.RateLimited->ErrorText("s10")
             SearchState.PageError->ErrorText("s12")
-            is SearchState.Content->state.films.forEach{film->Surface(onClick={onFilm(film)},shape=androidx.compose.foundation.shape.RoundedCornerShape(18.dp),color=MaterialTheme.colorScheme.surface){Column(Modifier.padding(10.dp)){FilmIdentity(film);Hint(film.overview.ifBlank{c("s20")})}}}
+            is SearchState.Content->{Hint(c(if(state.films.firstOrNull()?.source=="justwatch")"jw_results"else if(state.origin==SearchOrigin.ONLINE)"online_results"else if(state.origin==SearchOrigin.LOCAL)"local_results"else "demo_notice"));state.films.forEach{film->Surface(onClick={onFilm(film)},shape=androidx.compose.foundation.shape.RoundedCornerShape(18.dp),color=MaterialTheme.colorScheme.surface){Column(Modifier.padding(10.dp)){FilmIdentity(film);if(film.source!="justwatch" || film.overview.isNotBlank())Hint(film.overview.ifBlank{c("s20")})}}}}
         }
         if(vm.search is SearchState.Unavailable || vm.search is SearchState.Offline || vm.search is SearchState.PageError || vm.search is SearchState.RateLimited)Secondary(c("g10")){vm.search(query,year.toIntOrNull())}
         if(correct==null)Secondary(c("s04"),onClick=onManual)
     }
 }
-@Composable fun ConfirmScreen(film:Film,existing:Film?,correcting:Boolean,viewings:Int,onLog:()->Unit,onHistory:()->Unit){
+@Composable fun ConfirmScreen(film:Film,existing:Film?,correcting:Boolean,viewings:Int,onLog:()->Unit,onHistory:()->Unit,onWatchlist:(()->Unit)?=null,inWatchlist:Boolean=false,busy:Boolean=false,loadingDetails:Boolean=false,detailsFailed:Boolean=false,onRetryDetails:()->Unit={}){
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),verticalArrangement=Arrangement.spacedBy(16.dp)){
-        Hint(c("s15"));Poster(film,Modifier.widthIn(max=188.dp).fillMaxWidth().align(Alignment.CenterHorizontally));Heading(film.title);Hint(film.year?.toString()?:c("g22"));Text(film.overview.ifBlank{c("s20")});CatalogCredit(film)
+        Hint(c("s15"));Poster(film,Modifier.widthIn(max=188.dp).fillMaxWidth().align(Alignment.CenterHorizontally));Heading(film.title);Hint(film.year?.toString()?:c("g22"))
+        if(loadingDetails){CircularProgressIndicator();Hint(c("jw_loading_details"))}
+        if(detailsFailed){ErrorText("jw_details_failed");Secondary(c("g10"),onClick=onRetryDetails)}
+        Text(film.overview.ifBlank{c("s20")});FilmFacts(film);CatalogCredit(film)
         if(existing!=null){Text(viewingCount(viewings));Secondary(c("s17"),onClick=onHistory)}
-        Action(c(if(correcting)"f10"else "s16"),onClick=onLog)
+        Action(c(if(correcting)"f10"else "s16"),enabled=!busy,onClick=onLog)
+        if(!correcting && onWatchlist!=null){Secondary(c(if(inWatchlist)"wl_open"else "wl_add"),Modifier.fillMaxWidth(),!busy,onWatchlist);JustWatchPanel(film){}}
     }
 }
 @Composable fun EditorScreen(vm:JournalViewModel,onChangeFilm:()->Unit,onSave:()->Unit){

@@ -24,7 +24,7 @@ class JournalIntegrationTest {
     }
     @Test fun futureSchemaAndUnknownFieldsRejected(){
         val text=encode().toString(Charsets.UTF_8)
-        for(bad in listOf(text.replace("\"schemaVersion\":1","\"schemaVersion\":2"),text.replace("\"schemaVersion\":1","\"unexpected\":true,\"schemaVersion\":1"))){
+        for(bad in listOf(text.replace("\"schemaVersion\":2","\"schemaVersion\":3"),text.replace("\"schemaVersion\":2","\"unexpected\":true,\"schemaVersion\":2"))){
             assertThrows(BackupCodec.BackupException::class.java){BackupCodec.read(bad.byteInputStream())}
         }
     }

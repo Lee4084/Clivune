@@ -32,6 +32,11 @@ class CatalogTest {
         assertFalse(BackupCodec.filmJson(film).contains("English description"))
         assertEquals("",FilmSelectionState.decode(BackupCodec.filmJson(film)).overview)
     }
+    @Test fun sharedMultilingualLabelsAreNotDiscardedAsMissingEnglish()=runBlocking {
+        val shared=entities.replace("\"labels\":{\"en\":", "\"labels\":{\"mul\":")
+        val catalog=WikidataCatalog{p->if(p["action"]=="wbsearchentities")search else shared}
+        assertEquals("Test Film",(catalog.search("Test Film",2020) as SearchState.Content).films.single().title)
+    }
     @Test fun yearFilterAndEmptyQuery()=runBlocking {
         var calls=0
         val catalog=WikidataCatalog { p -> calls++;if(p["action"]=="wbsearchentities")search else entities }
@@ -40,6 +45,8 @@ class CatalogTest {
     }
     @Test fun mapsNetworkAndProtocolFailures()=runBlocking {
         assertEquals(SearchState.Offline,WikidataCatalog{throw IOException()}.search("Test",null))
+        assertEquals(SearchState.Unavailable,WikidataCatalog{throw java.net.SocketTimeoutException("Read timed out")}.search("Test",null))
+        assertEquals(SearchState.Unavailable,WikidataCatalog{throw javax.net.ssl.SSLHandshakeException("Handshake failed")}.search("Test",null))
         assertEquals(SearchState.RateLimited,WikidataCatalog{throw CatalogHttpException(429)}.search("Test",null))
         assertEquals(SearchState.Unavailable,WikidataCatalog{throw CatalogHttpException(403)}.search("Test",null))
         assertEquals(SearchState.PageError,WikidataCatalog{"not json"}.search("Test",null))

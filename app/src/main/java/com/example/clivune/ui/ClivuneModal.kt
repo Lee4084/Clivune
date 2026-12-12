@@ -68,7 +68,7 @@ import java.time.*
                     Action(c("w12"),enabled=selectedMonth<=YearMonth.now()){onMonth(selectedMonth)}
                 }
                 "M08","M08Empty"->{
-                    if(backup!=null){Hint(backup.exportedAt);Text(c("b16","films" to backup.journal.films.size,"viewings" to backup.journal.viewings.size));Text(c("b17","films" to vm.journal.films.size,"viewings" to vm.journal.viewings.size));Text(c("b18"));Hint(c("t27"));if(backup.journal.viewings.isEmpty())ErrorText("b20");Action(c(if(kind=="M08Empty")"b21"else "b19"),enabled=!busy,onClick=onRestore)}else ErrorText("b34")
+                    if(backup!=null){Hint(backup.exportedAt);Text(c("b16","films" to backup.journal.films.size,"viewings" to backup.journal.viewings.size));Text(c("b17","films" to vm.journal.films.size,"viewings" to vm.journal.viewings.size));Text(c("b18"));Text("${c("wl_title")} · ${filmCount(backup.watchlist.entries.size)}");Hint(c("wl_backup_note"));Hint(c("t27"));if(backup.journal.viewings.isEmpty() && backup.watchlist.entries.isEmpty())ErrorText("b20");Action(c(if(kind=="M08Empty")"b21"else "b19"),enabled=!busy,onClick=onRestore)}else ErrorText("b34")
                 }
                 "M09Export"->{Text(c("b09"));Text(c("t19"));Action(c("b02"),enabled=!busy,onClick=onExport)}
                 "M09Cache"->{Text(c("b27"));Action(c("b28"),enabled=!busy,onClick=onCache)}
